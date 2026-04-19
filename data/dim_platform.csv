@@ -1,0 +1,21 @@
+platform_id,platform_name,sector,region,stage
+P001,Lumenpay,FinTech,North America,Series B
+P002,MedSync,HealthTech,North America,Series C
+P003,Scholarly,EdTech,Europe,Series A
+P004,ShopFlux,E-commerce,Asia-Pacific,Growth
+P005,Dataforge,SaaS,North America,Series B
+P006,MarketHive,Marketplace,Europe,Series B
+P007,FreshCart,Consumer,North America,Series A
+P008,Logisteer,B2B Services,North America,Series C
+P009,ChainLedger,FinTech,Asia-Pacific,Series A
+P010,ClinicGrid,HealthTech,Europe,Series B
+P011,Tutorly,EdTech,Latin America,Seed
+P012,Bazaario,E-commerce,Latin America,Series B
+P013,CloudPivot,SaaS,North America,Growth
+P014,ArtisanMart,Marketplace,North America,Series A
+P015,Pantrio,Consumer,Europe,Series B
+P016,FleetOps,B2B Services,Asia-Pacific,Series B
+P017,Quanthedge,FinTech,Europe,Series C
+P018,VitalStream,HealthTech,North America,Series A
+P019,Campusly,EdTech,North America,Series B
+P020,Retailyn,E-commerce,Europe,Series C
