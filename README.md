@@ -24,6 +24,28 @@ Tracks daily performance across 20 portfolio platforms in 8 sectors. Replaces a 
 
 ---
 
+## 🖼️ Dashboard preview
+
+### 1. Portfolio overview
+
+![Portfolio overview](screenshots/overall.png)
+
+Portfolio-level KPIs, daily revenue trend, and a sector-colored platform ranking. The color coding on the margin column instantly separates healthy platforms (green) from ones with unhealthy unit economics (red) — partners get a 5-second read every Monday.
+
+### 2. Consumer sector — margin collapse signal
+
+![Consumer filtered](screenshots/consumer.png)
+
+Filtering to the Consumer sector tells a different story than the portfolio average: revenue is substantial (~$10M) but blended margin drops to **9.3%** — a fraction of the portfolio-wide 36%. Two platforms drive this — MarketHive (5.9% margin) and ArtisanMart (25%). This is the "high-risk growth" pattern: fast top-line, fragile unit economics.
+
+### 3. Marketplace sector — clearest red flag
+
+![Marketplace filtered](screenshots/marketplace.png)
+
+Isolating Marketplace shows the sharpest single-sector risk signal. MarketHive alone shows the pattern: meaningful revenue with a margin that can't sustain the business long-term.
+
+---
+
 ## 🏗️ Architecture
 
 ```
@@ -67,7 +89,7 @@ All relationships are many-to-one with single cross-filter direction.
 ## 📁 Repository structure
 
 ```
-pair-dashboard/
+pair-dashboard-reconstruction/
 ├── README.md                          (this file)
 ├── data/                              (synthetic data exports)
 │   ├── dim_platform.csv               (20 platforms)
@@ -82,8 +104,9 @@ pair-dashboard/
 │   ├── generate_data.py               (synthetic data generator)
 │   └── validate_pipeline.py           (SQLite-based pipeline test)
 ├── screenshots/                       (dashboard visuals)
-│   ├── 01_overview.png
-│   └── 02_sector_filtered.png
+│   ├── overall.png
+│   ├── consumer.png
+│   └── marketplace.png
 └── PAIR_Partner_Review_Dashboard.pbix (Power BI project file)
 ```
 
@@ -117,20 +140,6 @@ Six core measures live in the .pbix:
 - `Total Revenue`, `Margin %`, `Active Users`, `New Users` — base aggregations
 - `Revenue WoW %` — time intelligence using `DATEADD` for week-over-week comparison
 - `High Risk Count` — `CALCULATE + DISTINCTCOUNT` with a filter condition
-
----
-
-## 🖼️ Dashboard preview
-
-### Portfolio overview
-![Dashboard overview](screenshots/01_overview.png)
-
-Shows portfolio-level KPIs, daily revenue trend, and a sector-colored platform ranking. Conditional formatting on the margin column surfaces unhealthy unit economics at a glance.
-
-### Sector deep-dive
-![Sector filter](screenshots/02_sector_filtered.png)
-
-Clicking any sector in the slicer filters the entire dashboard. Demonstrates the cross-filter architecture — partners can drill from portfolio → sector → platform in a few clicks.
 
 ---
 
